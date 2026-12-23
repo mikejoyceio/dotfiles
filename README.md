@@ -108,6 +108,24 @@ installations may use the backward-compatible alias `cursor-agent`.
 Detaching (`Ctrl+b`, then `d`) leaves the session and anything running in it,
 such as Claude Code, alive.
 
+## Removing a worktree
+
+`wtrm` removes a worktree's checkout and branch, and closes its Herdr space
+when the Herdr app is installed.
+
+```sh
+# Remove the worktree you are in
+wtrm
+
+# Remove another branch's worktree
+wtrm branch-name
+```
+
+Run from inside the worktree's Herdr space, the command ends that terminal
+as its last step. It stops before changing anything if the worktree has
+uncommitted changes. It keeps the branch unless Git sees it as merged or, through `gh`,
+a merged pull request ends at the branch's current commit.
+
 ## Security boundary
 
 Herdr setup, SSH troubleshooting, and backup policy are documented in
