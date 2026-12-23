@@ -119,12 +119,16 @@ wtrm
 
 # Remove another branch's worktree
 wtrm branch-name
+
+# Also delete the branch if it is not merged
+wtrm -D branch-name
 ```
 
 Run from inside the worktree's Herdr space, the command ends that terminal
 as its last step. It stops before changing anything if the worktree has
-uncommitted changes. It keeps the branch unless Git sees it as merged or, through `gh`,
-a merged pull request ends at the branch's current commit.
+uncommitted changes, even with `-D`. Without `-D`, it keeps the branch unless
+its commits are in the main checkout's current branch or, through `gh`, a
+merged pull request ends at the branch's current commit.
 
 ## Security boundary
 
