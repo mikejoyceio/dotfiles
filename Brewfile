@@ -5,6 +5,7 @@ tap "y3owk1n/tap"
 
 # Required by this dotfiles repository.
 brew "chezmoi"
+brew "cliclick"
 
 brew "mas"
 brew "git"
