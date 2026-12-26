@@ -33,3 +33,8 @@ cask "excalidrawz"
 cask "firefox"
 cask "google-chrome"
 cask "gimp"
+
+# Homebrew disabled VIA after it failed Gatekeeper. Skip it until re-enabled.
+require "json"
+via_info = `#{HOMEBREW_BREW_FILE} info --cask --json=v2 via 2>/dev/null`
+cask "via" if $?.success? && JSON.parse(via_info).dig("casks", 0, "disabled") == false
